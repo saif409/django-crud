@@ -1,0 +1,158 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block title %}
+Admin Dashboard | Notre Dame University
+{% endblock %}
+{% block stylesheet %}
+
+
+{% endblock %}
+{% block content %}
+{% if messages %}
+<div class="messages" style="margin-right:32px;">
+    {% for message in messages %}
+    <div class="alert alert-primary" {% if message.tags %}
+         class="{{ message.tags }}" {% endif %}>{{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<div class="row" style="margin-top:40px;">
+    <div class="col-lg-4">
+        <div class="widget style1 navy-bg">
+            <div class="row">
+                <div class="col-4">
+                    <i class="fa fa-user fa-5x"></i>
+                </div>
+                <div class="col-8 text-right">
+                    <span>Total Active Students</span>
+                    <h2 class="font-bold">10</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="widget style1 yellow-bg">
+            <div class="row">
+                <div class="col-4">
+                    <i class="fa fa-envelope-o fa-5x"></i>
+                </div>
+                <div class="col-8 text-right">
+                    <span>Student</span>
+                    <h2 class="font-bold">07</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="widget style1 lazur-bg">
+            <div class="row">
+                <div class="col-4">
+                    <i class="fa fa-users fa-5x"></i>
+                </div>
+                <div class="col-8 text-right">
+                    <span>Admin</span>
+                    <h2 class="font-bold">05</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+   <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <div class="row align-items-center">
+                        <h4 class="text-blod" style="padding-left:20px;">Student List</h4>
+                    </div>
+                </div>
+
+                <div class="container-fluid">
+                    <div class="col-md-12 mt-2 mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-12">
+                                <div class="col-lg-offset-6">
+                                    <a class="btn btn-info btn-sm float-right ml-2"  href="{% url 'add_new_student' %}"><i class="fa fa-plus-circle"></i>&nbsp;Add New Student</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-items-center table-flush" id="surveyorList">
+                            <thead class="thead-light">
+                            <tr>
+                                <th data-sort="name">SL NO</th>
+                                <th data-sort="name">Student Name</th>
+                                <th data-sort="name">Username</th>
+                                <th data-sort="name">Phone</th>
+                                <th data-sort="name">Email</th>
+                                <th data-sort="name">Designation</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody class="list">
+
+                            {% for student_obj in student_obj %}
+                                <tr>
+                                    <th scope="row"><span class="name mb-0 text-sm">{{ forloop.counter }}</span>
+                                    </th>
+                                    <td>
+                                        <span class="status">{{ student_obj.user.first_name }} {{ student_obj.user.last_name }} </span><br>
+                                        <small style="color:#fff;background-color:#e8583f;border-radius: 10px;padding-left:5px;padding-right:5px;">{{ student_obj.created_at }}</small>
+                                    </td>
+                                    <td><span class="status">{{ student_obj.user.username }}</span></td>
+                                    <td><span class="status">{{ student_obj.phone }}</span></td>
+                                    <td><span class="status">{{ student_obj.email }}</span></td>
+                                    <td>
+                                        <span class="status">{{ student_obj.get_role_display }}</span>
+                                    </td>
+
+                                    <td style="width: 10%">
+                                        <div class="btn-group">
+                                            <a href="{% url 'student_profile' id=student_obj.id %}" style="margin-right: 5px;"><button class="btn btn-primary fa fa-eye"></button></a>
+                                            <a href="" data-toggle="modal" id="{{ student_obj.id }}" data-target="#surve_delete{{ student_obj.id }}"><button class="btn btn-danger fa fa-trash"></button></a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <div class="modal fade" id="surve_delete{{ student_obj.id }}" tabindex="-1" role="dialog"
+                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Did you want to delete this Student?</h5>
+                                                <button class="close" type="button" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    <span aria-hidden="true">×</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                               Name : {{ student_obj.user.first_name }} {{ student_obj.user.last_name }} <br>
+                                               Phone : {{ student_obj.phone }}
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                                                <a class="btn btn-primary" href="{% url 'student_remove' id=student_obj.id %}">Confirm Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+{% endblock %}
+{% block script %}
+{% endblock %}
+
+

@@ -1,0 +1,167 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block title %}
+    Add New Student| Notre Dame University
+{% endblock %}
+{% block stylesheet %}
+{% endblock %}
+{% block content %}
+    <div class="main-content" id="panel" style="margin-top:10px;">
+        {% if messages %}
+            <div class="messages" style="margin-right:32px;">
+                {% for message in messages %}
+                    <div class="alert alert-primary" {% if message.tags %}
+                         class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+<div class="row">
+    <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <div class="row align-items-center">
+                        <h4 class="text-blod" style="padding-left:20px;">Add New Student</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-body">
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="pl-lg-4">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-first-name">Student Role<span style="color:red;">&nbsp;*</span></label>
+                                            <select name="role" class="form-control" id="">
+                                                <option value="1">Admin</option>
+                                                <option value="2">Student</option>
+                                                <option value="3">HR</option>
+                                                <option value="4">Employee</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-first-name">First Name<span
+                                                    style="color:red;">&nbsp;*</span></label>
+                                            <input type="text" name="fname" id="input-first-name"
+                                                   class="form-control"  title="First Name must be between 3 and 40 characters in length and contains only letters" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-last-name">Last Name<span style="color:red;">&nbsp;*</span></label>
+                                            <input type="text" name="lname" id="input-last-name" class="form-control"
+                                            title="Last Name must be between 3 and 40 characters in length and contains only letters" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pl-lg-4">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-username">User Name<span
+                                                    style="color:red;">&nbsp;*</span></label>
+                                            <input type="text" name="uname" id="input-username" class="form-control"
+                                            title="Username must be between 3 and 40 characters in length and contains only letters" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-username">Email<span
+                                                    style="color:red;">&nbsp;*</span></label>
+                                            <input type="email" name="email" class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pl-lg-4">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Student ID&nbsp;<span style="color:#ff0000;">&nbsp;*</span></label>
+                                            <input type="number" name="student_id" class="form-control" pattern="[0-9]{13}"
+                                            title="Student ID must be between 11 characters in length and contains only number" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Profile Picture<span
+                                                    style="color:#ff0000;">&nbsp;*</span></label>
+                                            <input type="file" name="profile_picture" class="form-control" accept=".png, .jpg, .jpeg" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Designation<span class="text-danger">&nbsp;*</span></label>
+                                            <input type="text" name="designation" class="form-control" title="Sub District contains only letters,number or periods" required>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Address&nbsp;<span
+                                                    style="color:#ff0000;">&nbsp;*</span></label>
+                                            <input type="text" name="address" class="form-control" title="Address contains only letters,number or periods" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Mobile Number<span style="color:red;">&nbsp;*</span></label>
+                                            <input type="text" name="phone" class="form-control" pattern="[0-9]{11}"
+                                            title="Phone number must be between 11 characters in length and contains only number" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>University Name&nbsp;<span class="text-danger">&nbsp;*</span></label>
+                                            <input type="text" name="university_name" class="form-control" title="University Name contains only letters,number or periods">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label">Password<span style="color:red;">&nbsp;*</span></label>
+                                            <input class="form-control" type="password" name="password" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="input-phone">Confirm Password&nbsp;<span style="color:red;">&nbsp;*</span></label>
+                                            <input type="password" name="confirm_password" id="input-phone"
+                                                   class="form-control" required>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <button class="btn btn-primary float-right mb-2" type="submit" style="">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).ready(function () {
+            $('#surveyorList').DataTable(
+                {
+                    "ordering": false
+                }
+            );
+        });
+    </script>
+{% endblock %}
+

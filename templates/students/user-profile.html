@@ -1,0 +1,218 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block title %}
+    Profile | Notre Dame University
+{% endblock %}
+{% block stylesheet %}
+{% endblock %}
+{% block content %}
+    {% if messages %}
+        <div class="messages" style="margin-right:32px;">
+            {% for message in messages %}
+                <div class="alert alert-primary" {% if message.tags %}
+                     class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-3">
+
+                    <!-- Profile Image -->
+                    <div class="card card-primary card-outline">
+                        <div class="card-body box-profile">
+                            <div class="text-center">
+                                {% if obj.user_info.profile_picture %}
+                                        <img class="profile-user-img img-fluid img-circle" src="{{ obj.user_info.profile_picture.url }}" alt="User profile picture" style="height: 200px;width: 230px;">
+                                {% else %}
+                                      <img class="profile-user-img img-fluid img-circle" src="{% static 'img/user.jpg' %}" alt="User profile picture" style="height: 230px;width: 230px;">
+                                {% endif %}
+                            </div>
+                            <h3 class="profile-username text-center">{{ obj.first_name }} {{ obj.last_name }}</h3>
+                            <a href="#" class="btn btn-primary btn-block"><b>Department : Computer Science & Engineering</b></a>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+
+                    <!-- About Me Box -->
+                    <div class="card card-primary mt-4">
+                        <div class="card-header bg-primary">
+                            <h3 class="card-title">About Me</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <strong><i class="fa fa-book mr-1 "></i> University Name</strong>
+                            <p class="text-muted mt-1">
+                                {{ obj.user_info.university_name }}
+                            </p>
+                            <hr>
+                                <strong><i class="fa fa-map-marker mr-1"></i>Adress</strong>
+                                <p class="text-muted mt-1">{{ obj.user_info.address }}</p>
+                            <hr>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+                <div class="col-md-9">
+                    <div class="card">
+                        <div class="card-header p-2">
+                            <ul class="nav nav-pills">
+                                <li class="nav-item"><a class="nav-link active" href="#settings" data-toggle="tab">Profile Settings</a></li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="settings">
+                                    <form class="form-horizontal" method="post" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label>Office Role&nbsp;<span class="text-danger">*</span></label>
+                                                <input type="text" readonly class="form-control" value="{{ obj.user_info.get_role_display }}">
+                                                <input type="hidden"  name="role" class="form-control" value="{{ obj.user_info.role }}">
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label" for="input-first-name">First Name&nbsp;<span
+                                                        style="color:red;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="fname" id="input-first-name"
+                                                       class="form-control" value="{{ obj.first_name }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label" for="input-last-name">Last
+                                                    Name&nbsp;<span style="color:red;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="lname" id="input-last-name"
+                                                       class="form-control" value="{{ obj.last_name }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label" for="input-username">User
+                                                    Name&nbsp;<span style="color:red;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="uname" id="input-username" class="form-control"
+                                                       value="{{ obj.username }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label" for="input-username">Email&nbsp;<span
+                                                        style="color:red;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="email" name="email" class="form-control"
+                                                       value="{{ obj.user_info.email }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label">Student ID&nbsp;<span
+                                                        style="color:#ff0000;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="number" name="employee_id" class="form-control"
+                                                       value="{{ obj.user_info.student_id }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label">Profile Picture&nbsp;<span style="color:#ff0000;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                             <input type="file" name="profile_picture" class="form-control" accept=".png, .jpg, .jpeg">
+                                        </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label>Designation&nbsp;<span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="designation" value="{{ obj.user_info.get_role_display }}" class="form-control">
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label">Address&nbsp;<span
+                                                        style="color:#ff0000;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="address" class="form-control"
+                                                       value="{{ obj.user_info.address }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label class="form-control-label" for="input-phone">Phone&nbsp;<span
+                                                        style="color:red;">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="phone" id="input-phone" class="form-control"
+                                                       value="{{ obj.user_info.phone }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label>University Name&nbsp;<span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="university_name" class="form-control"
+                                                       value="{{ obj.user_info.university_name }}">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <label>Password&nbsp;<span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="password" name="password" class="form-control"
+                                                       placeholder="**********">
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" required> I agree to the <a href="#">Update {{ obj.first_name }} {{ obj.last_name }}</a>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-10">
+                                                <button type="submit" class="btn btn-danger">Submit</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+{% block script %}
+
+{% endblock %}

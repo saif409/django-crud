@@ -1,0 +1,386 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block title %}
+     Profile | Notre Dame University
+{% endblock %}
+{% block stylesheet %}
+{% endblock %}
+{% block content %}
+{% if messages %}
+    <div class="messages" style="margin-right:32px;">
+        {% for message in messages %}
+            <div class="alert alert-primary" {% if message.tags %}
+                 class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+
+                <!-- Profile Image -->
+                <div class="card card-primary card-outline">
+                    <div class="card-body box-profile">
+                        <div class="text-center">
+                            {% if student.profile_picture %}
+                                <img class="profile-user-img img-fluid img-circle" src="{{ student.profile_picture.url }}" alt="User profile picture">
+                            {% else %}
+                                <img class="profile-user-img img-fluid img-circle" src="{% static 'img/user.jpg' %}" alt="User profile picture">
+                            {% endif %}
+                        </div>
+                        <h3 class="profile-username text-center">{{ student.user.first_name }}&nbsp;&nbsp;{{ student.user.last_name }}</h3>
+                        <a href="#" class="btn btn-primary btn-block"><b>Department : CSE</b></a>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+
+                <!-- About Me Box -->
+                <div class="card card-primary mt-4">
+                    <div class="card-header bg-primary">
+                        <h3 class="card-title">About Student</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <strong><i class="fa fa-book mr-1"></i> University Name</strong>
+
+                        <p class="text-muted">
+                            {{ student.university_name }}
+                        </p>
+
+                        <hr>
+
+                        <strong><i class="fa fa-map-marker mr-1"></i>Address</strong>
+
+                        <p class="text-muted">{{ student.address }}</p>
+
+                        <hr>
+
+                        <strong><i class="fa fa-pencil mr-1"></i> Educational Qualifications</strong>
+
+                        <p class="text-muted">
+                            <span class="tag tag-danger">{{ student.degree }}</span>
+                        </p>
+
+                        <hr>
+                        
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header p-2">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item"><a class="nav-link active" href="#settings" data-toggle="tab">Profile Settings</a></li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="active tab-pane" id="settings">
+
+
+                                <form class="form-horizontal" method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-first-name">Office Role&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+
+                                        <div class="col-sm-10">
+                                            <p>Current : <span class="text-danger">{{ student.get_role_display }}</span>
+                                            </p>
+                                            <select name="role" id="" class="form-control">
+                                                <option value="{{ student.role}}">{{ student.get_role_display }}</option>
+                                                <option value="1">Admin</option>
+                                                <option value="2">Student</option>
+                                                <option value="3">HR</option>
+                                                <option value="4">Employee</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-first-name">First Name&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" readonly name="fname" id="input-first-name" class="form-control" value="{{ student.user.first_name }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-last-name">Last Name&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" name="lname" readonly id="input-last-name" class="form-control" value="{{ student.user.last_name }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-username">Username&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" name="uname" readonly id="input-username" class="form-control" value="{{ student.user.username }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-username">Email&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="email" name="email" class="form-control" value="{{ student.email }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label">student ID&nbsp;<span style="color:#ff0000;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="number" name="student_id" class="form-control" value="{{ student.student_id  }}" required>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label">Profile Picture</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                             <input type="file" name="profile_picture" class="form-control" accept=".png, .jpg, .jpeg">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label>Designation&nbsp;<span class="text-danger">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" readonly name="designation" value="{{ student.get_role_display }}" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label">Address&nbsp;<span style="color:#ff0000;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" name="address" class="form-control" value="{{ student.address }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label class="form-control-label" for="input-phone">Phone&nbsp;<span style="color:red;">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" name="phone" id="input-phone" class="form-control" value="{{ student.phone }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-10">
+                                            <label>University Name&nbsp;<span class="text-danger">*</span></label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="text" name="university_name" class="form-control" value="{{ student.university_name }}">
+                                        </div>
+                                    </div>
+
+                                        <div class="form-group row">
+                                        <div class="col-sm-10">
+                                          <div class="checkbox">
+                                            <label>
+                                              <input type="checkbox" required> I agree to the <a href="#">Update {{ student.user.first_name }} {{ student.user.last_name }}</a>
+                                            </label>
+                                          </div>
+                                        </div>
+                                      </div>
+                                        <div class="form-group row">
+                                    <div class="col-sm-10">
+                                      <button type="submit" class="btn btn-danger">Submit</button>
+                                    </div>
+                                  </div>
+
+                                </form>
+                            </div>
+                            <div class=" tab-pane" id="referalincome">
+                               <div class="row" style="margin-top:40px;">
+                                    <div class="col-lg-3">
+                                        <div class="widget style1 navy-bg">
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <i class="fa fa-dollar fa-5x"></i>
+                                                </div>
+                                                <div class="col-8 text-right">
+                                                    <span>Daily Referral Income</span>
+                                                    <h4 class="font-bold">{{ today }}</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="widget style1 lazur-bg">
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <i class="fa fa-dollar fa-5x"></i>
+                                                </div>
+                                                <div class="col-8 text-right">
+                                                    <span>Monthly Referral Income</span>
+                                                    <h4 class="font-bold">{{ monthly }}</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="widget style1 lazur-bg">
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <i class="fa fa-dollar fa-5x"></i>
+                                                </div>
+                                                <div class="col-8 text-right">
+                                                    <span>Yearly Referral Income</span>
+                                                    <h4 class="font-bold">{{ yearly }}</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="widget style1 yellow-bg">
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <i class="fa fa-dollar fa-5x"></i>
+                                                </div>
+                                                <div class="col-8 text-right">
+                                                    <span>Total Referral Income</span>
+                                                    <h4 class="font-bold">{{ total }}</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row ">
+                                <div class="col-md-12">
+                                        <div class="card mt-3">
+                                            <div class="card-header bg-primary">
+                                                <div class="row align-items-center">
+                                                    <h4 class="text-blod" style="padding-left:20px;">Dailly Patient</h4>
+                                                </div>
+                                            </div>
+
+                                            <div class="container-fluid">
+                                                <div class="table-responsive">
+                                                    <div class="modal fade" id="surve_delete8" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                                <div class="modal-dialog" role="document">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h5 class="modal-title" id="exampleModalLabel">Do you want to remove this data?</h5>
+                                                                            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                                                                                <span aria-hidden="true">×</span>
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">saif</div>
+                                                                        <div class="modal-footer">
+                                                                            <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                                                                            <a class="btn btn-primary" href="/admin/remove_daily_patient_home/8/">Delete</a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div><table class="table align-items-center table-flush" id="surveyorList">
+                                                        <thead class="thead-light">
+                                                        <tr>
+                                                            <th data-sort="name">SL No</th>
+                                                            <th data-sort="name">Patient Name</th>
+                                                            <th data-sort="name">Phone</th>
+                                                            <th data-sort="name">Amount</th>
+                                                            <th data-sort="name">Payment Status</th>
+
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody class="list">
+                                                            {% for data in referral_obj %}
+                                                             <tr>
+                                                                <th scope="row"><span class="name mb-0 text-sm">{{ forloop.counter }}</span></th>
+                                                                <td>
+                                                                    <span class="status">
+                                                                        {% if  data.patient.patient_name %}
+                                                                        {{ data.patient.patient_name }}
+                                                                    {% else %}
+                                                                        {{ data.admit_patient.patient_name }}
+                                                                    {% endif %}
+                                                                    </span><br>
+                            {#                                        <small style="color:#fff;background-color:#e8583f;border-radius: 10px;padding-left:5px;padding-right:5px;">test</small>#}
+                                                                </td>
+                                                                <td>
+                                                                    <span class="status">
+                                                                        {% if  data.patient.patient_phone %}
+                                                                        {{ data.patient.patient_phone }}
+                                                                    {% else %}
+                                                                        {{ data.admit_patient.phone }}
+                                                                    {% endif %}</span><br>
+                            {#                                        <small>Oct. 23, 2023</small>#}
+                                                                </td>
+                                                                <td>
+                                                                    <span class="status">{{ data.commission}}</span><br>
+                                                                </td>
+                                                                <td>
+                                                                    {% if data.is_paid %}
+                                                                        <button class="btn btn-success">Paid</button>
+                                                                    {% else %}
+                                                                        <a href="" data-toggle="modal" id="{{ data.id }}" data-target="#surve_delete{{ data.id }}"><button class="btn btn-danger ">Make Payment</button></a>
+                                                                    {% endif %}
+                                                                </td>
+
+
+                                                            </tr>
+                                                            <div class="modal fade" id="surve_delete{{ data.id }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                                <div class="modal-dialog" role="document">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h5 class="modal-title" id="exampleModalLabel">Are You to pay this student !!</h5>
+                                                                            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                                                                                <span aria-hidden="true">×</span>
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            {% if  data.patient.patient_name %}
+                                                                                 <span class="badge-danger p-2">Patient Name : {{ data.patient.patient_name }}</span>
+                                                                            {% else %}
+                                                                            <span class="badge-danger p-2">Patient Name :{{ data.admit_patient.patient_name }}</span>
+
+                                                                            {% endif %}
+
+                                                                            <br><br>
+                                                                            <span class="badge-success p-2">Amount : {{ data.commission}}</span>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                                                                            <a class="btn btn-primary" href="{% url 'make_payment' id=data.id %}">Make Payment</a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            {% endfor %}
+
+
+
+
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block script %}
+{% endblock %}
